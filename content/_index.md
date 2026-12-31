@@ -2,7 +2,7 @@
 title = "Play"
 +++
 
-A puzzle game about repeating patterns. Fill the grid with yellow and blue so that every
+A puzzle game. Fill the grid with yellow and blue so that every
 row and column repeats with the period shown beside it.
 
 {{< game >}}
@@ -24,11 +24,5 @@ For example, in a row of four:
 | 🟨 🟦 🟦 🟨 | 3 |
 | 🟨 🟨 🟨 🟦 | 4 |
 
-New to the game? Start with the **Tutorial** in the main menu. There are 4×4, 6×6 and 8×8 grids in
+Start with the **Tutorial** in the main menu. There are 4×4, 6×6 and 8×8 grids in
 three difficulties, and a daily puzzle in each size.
-
-### About
-
-Made by [Vinayak Niraj](https://vniraj.github.io/) with Unity. All artwork is hand-drawn with
-[Aseprite](https://github.com/aseprite/aseprite), without using gen-AI. The code and the puzzle generator are on
-[GitHub](https://github.com/vniraj/FourierSudokuCode).
