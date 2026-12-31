@@ -16,8 +16,8 @@ disableKinds = ["taxonomy", "term", "RSS"]
   images = ["images/icon.png"]
 
 [[menu.main]]
-  name = "Play"
-  pageRef = "/"
+  name = "Vinayak Niraj homepage"
+  url = "https://vniraj.github.io/"
   weight = 1
 
 [[menu.main]]
