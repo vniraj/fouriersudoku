@@ -2,9 +2,6 @@
 title = "Play"
 +++
 
-A puzzle game. Fill the grid with yellow and blue so that every
-row and column repeats with the period shown beside it.
-
 {{< game >}}
 
 ### How to play
