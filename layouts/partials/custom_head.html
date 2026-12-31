@@ -1,0 +1,38 @@
+<style>
+  #game {
+    position: relative;
+    width: min(100%, 540px, max(280px, calc(85vh * 3 / 4)));
+    aspect-ratio: 3 / 4;
+    margin: 1.5em auto 0.5em;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #231f20;
+  }
+  #game canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  #game-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5em;
+    padding: 1em;
+    text-align: center;
+    color: #eee;
+    background: #231f20;
+  }
+  #game-cover[hidden] { display: none; }
+  #game-cover img { width: 35%; image-rendering: pixelated; }
+  #game-cover button, #game-fullscreen {
+    font: inherit;
+    color: #fff;
+    background: #3273dc;
+    border: 0;
+    border-radius: 4px;
+    padding: 0.5em 1.5em;
+  }
+  #game-cover progress { width: 70%; }
+  .game-controls { text-align: center; }
+  #game-fullscreen { font-size: 0.85em; }
+</style>

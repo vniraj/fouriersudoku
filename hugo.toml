@@ -1,0 +1,31 @@
+baseURL = "https://vniraj.github.io/fouriersudoku/"
+theme = "hugo-bearblog"
+
+title = "Fourier Sudoku"
+author = "Vinayak Niraj"
+locale = "en-GB"
+
+enableRobotsTXT = true
+
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  title = "Fourier Sudoku"
+  description = "A free puzzle game to play in your browser. Fill the grid so that every row and column repeats with the period shown beside it."
+  favicon = "images/icon.png"
+  images = ["images/icon.png"]
+
+[[menu.main]]
+  name = "Play"
+  pageRef = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Source code"
+  url = "https://github.com/vniraj/FourierSudokuCode"
+  weight = 2
+
+[[menu.main]]
+  name = "Vinayak Niraj"
+  url = "https://vniraj.github.io/"
+  weight = 3

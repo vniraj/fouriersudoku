@@ -1,0 +1,49 @@
+{{- $build := "game/fourier-sudoku" | relURL -}}
+<div id="game">
+  <canvas id="game-canvas" tabindex="-1" aria-label="Fourier Sudoku game"></canvas>
+  <div id="game-cover">
+    <img src="{{ "images/icon.png" | relURL }}" alt="">
+    <button id="game-play" type="button">Play</button>
+    <progress id="game-progress" max="1" value="0" aria-label="Loading game" hidden></progress>
+    <div id="game-message" role="status"></div>
+  </div>
+</div>
+<p class="game-controls"><button id="game-fullscreen" type="button" hidden>Full screen</button></p>
+<noscript><p>The game needs JavaScript to run.</p></noscript>
+<script>
+  (function () {
+    const get = id => document.getElementById(id);
+    const play = get("game-play"), progress = get("game-progress"), message = get("game-message");
+
+    function fail(error) {
+      console.error(error);
+      progress.hidden = true;
+      message.textContent = "Sorry, the game could not be loaded. Try refreshing the page or using another browser.";
+    }
+
+    // The game is a large download, so it only loads when asked for.
+    play.addEventListener("click", function () {
+      play.hidden = true;
+      progress.hidden = false;
+      const script = document.createElement("script");
+      script.src = "{{ $build }}.loader.js";
+      script.onerror = fail;
+      script.onload = function () {
+        createUnityInstance(get("game-canvas"), {
+          dataUrl: "{{ $build }}.data",
+          frameworkUrl: "{{ $build }}.framework.js",
+          codeUrl: "{{ $build }}.wasm",
+          companyName: "Local Nondeterminism",
+          productName: "Fourier Sudoku",
+          productVersion: "1.0"
+        }, value => { progress.value = value; }).then(function (game) {
+          get("game-cover").hidden = true;
+          const fullscreen = get("game-fullscreen");
+          fullscreen.hidden = false;
+          fullscreen.addEventListener("click", () => game.SetFullscreen(1));
+        }).catch(fail);
+      };
+      document.body.appendChild(script);
+    });
+  })();
+</script>
